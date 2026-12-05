@@ -4,7 +4,7 @@ function oil.config()
 	return {
 		"stevearc/oil.nvim",
 		branch = "master",
-		commit = "d3733d933833a0e59b813ecec99341527adf0c28",
+		commit = "b01b38ee78db96404c139f6c8f50a44be55fe66e",
 		cmd = "Oil",
 		-- Keep in sync with plugins/oil/keymaps.lua
 		keys = {
