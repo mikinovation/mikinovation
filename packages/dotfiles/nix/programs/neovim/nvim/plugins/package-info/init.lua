@@ -4,7 +4,7 @@ function packageInfo.config()
 	return {
 		"vuki656/package-info.nvim",
 		branch = "master",
-		commit = "b86cf49efc3855dd94afb33304b278f6f122bf1a",
+		commit = "26cf400c8807bba44be3d904e861badf82d94f55",
 		ft = "json",
 		dependencies = {
 			require("plugins.nui").config(),
