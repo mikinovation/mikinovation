@@ -4,7 +4,7 @@ function nvimTreesitter.config()
 	return { -- Highlight, edit, and navigate code
 		"nvim-treesitter/nvim-treesitter",
 		branch = "main",
-		commit = "19bdfc04f40ed2ccb3340591d125f759b0406875",
+		commit = "a7250f678e38943f12cd72c6d962ad564626c0aa",
 		lazy = false,
 		build = ":TSUpdate",
 		config = function()

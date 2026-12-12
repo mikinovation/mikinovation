@@ -4,7 +4,7 @@ function gitsign.config()
 	return {
 		"lewis6991/gitsigns.nvim",
 		branch = "main",
-		commit = "ef707fb93301a9b856f36eae4c8f56f5b988a794",
+		commit = "18afa45c4ca6dc8aaf6dacaca7559fc5c290cb48",
 		event = { "BufReadPre", "BufNewFile" },
 		opts = {
 			signs = {

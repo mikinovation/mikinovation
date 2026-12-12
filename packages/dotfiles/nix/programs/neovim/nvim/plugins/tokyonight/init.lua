@@ -4,7 +4,7 @@ function tokyonight.config()
 	return { -- You can easily change to a different colorscheme.
 		"folke/tokyonight.nvim",
 		branch = "main",
-		commit = "cdc07ac78467a233fd62c493de29a17e0cf2b2b6",
+		commit = "d8e9ca64c0b8e574051f14bf1486ecd12b81de89",
 		priority = 1000, -- Make sure to load this before all the other start plugins.
 		init = function()
 			vim.cmd.colorscheme("tokyonight-night")
