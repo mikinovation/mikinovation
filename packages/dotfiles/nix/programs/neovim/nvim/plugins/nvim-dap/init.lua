@@ -4,7 +4,7 @@ function nvimDap.config()
 	return {
 		"mfussenegger/nvim-dap",
 		branch = "master",
-		commit = "cfa2d58f4537aca6ca83e2de1a0d9f1491121264",
+		commit = "844fb68fb8716fb85e68e133668f4f195ac7aa5f",
 		dependencies = {
 			require("plugins.nvim-dap-virtual-text").config(),
 			require("plugins.nvim-dap-ui").config(),

@@ -4,7 +4,7 @@ function neogit.config()
 	return {
 		"NeogitOrg/neogit",
 		branch = "master",
-		commit = "ba2f33b64b996ff5530c4c45a3c432fb63aaa95b",
+		commit = "cfc6900807fdd7b0da77dfdb4ecba8a3cb06ed9e",
 		cmd = { "Neogit", "NeogitResetState" },
 		dependencies = {
 			require("plugins.plenary").config(),
