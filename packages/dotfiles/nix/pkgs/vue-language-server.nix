@@ -8,13 +8,13 @@
 
 let
   tgz = fetchurl {
-    url = "https://registry.npmjs.org/@vue/language-server/-/language-server-3.3.13.tgz";
-    sha512 = "6r7lkSxoG9KvppQIHifQ7b7SopFCLhnnRlyGjZxkf+pxiOhUhSQZ8Qzv9OXE9tu2BdIQ5Iaw+p/3Ho+QGHbppQ==";
+    url = "https://registry.npmjs.org/@vue/language-server/-/language-server-3.4.1.tgz";
+    sha512 = "BLc5FrNs5DIumMQ1ZGu0GVTQrXDV44jAQhbLmJjgsDFU5tbBhezlAwkrzf7M+blZbNIMXwCUNxJk/3CMYpkKyQ==";
   };
 in
 buildNpmPackage {
   pname = "vue-language-server";
-  version = "3.3.13";
+  version = "3.4.1";
 
   # index.js does `require('typescript')` and uses the classic JS API
   # (ts.server.protocol). Upstream declares typescript as `*` / `latest`, which
@@ -37,7 +37,7 @@ buildNpmPackage {
     ' $out
   '';
 
-  npmDepsHash = "sha256-pcyU8ODOP68KHa+Ybl+wZID6YvcrHli6tpPhhuRtC68=";
+  npmDepsHash = "sha256-3E28w7Vcurxw+xgefWoKqB8CFvlDuTP6PC/Y1evDOE0=";
 
   dontNpmBuild = true;
 
