@@ -1,6 +1,6 @@
 ---
 name: nix-npm-update
-description: nix管理下のnpm依存を最新化するスキル。package.jsonの通常依存（secretlint）、buildNpmPackage形式のラッパーパッケージ（vue-language-server, vue-typescript-plugin, difit）、tgz直接展開形式（claude-code）、プリビルドバンドル形式（chrome-devtools-mcp）、GitHubソース形式（tanteki）の5種を扱う。Nix のネットワーク取得を使わずに hash を計算するため、Claude Code on the web でも実行できる。npm依存の最新化や、これらのパッケージの個別更新を頼まれたときに使う。「npm依存を最新化して」「vue-language-serverを更新して」「/nix-npm-update」などで使用。Nix で管理していないプロジェクトの npm 依存の更新には使わない。
+description: nix管理下のnpm依存を最新化するスキル。package.jsonの通常依存（secretlint）、buildNpmPackage形式のラッパーパッケージ（vue-language-server, vue-typescript-plugin, difit, pi-coding-agent）、tgz直接展開形式（claude-code）、プリビルドバンドル形式（chrome-devtools-mcp）、GitHubソース形式（tanteki）の5種を扱う。Nix のネットワーク取得を使わずに hash を計算するため、Claude Code on the web でも実行できる。npm依存の最新化や、これらのパッケージの個別更新を頼まれたときに使う。「npm依存を最新化して」「vue-language-serverを更新して」「/nix-npm-update」などで使用。Nix で管理していないプロジェクトの npm 依存の更新には使わない。
 ---
 
 # nix-npm-update: nix管理下のnpm依存更新スキル
@@ -35,6 +35,7 @@ hash の計算には `nix run nixpkgs#prefetch-npm-deps`、`nix flake prefetch`�
 | vue-language-server | B | `nix/pkgs/vue-language-server.nix` |
 | vue-typescript-plugin | B | `nix/pkgs/vue-typescript-plugin.nix` |
 | difit | B | `nix/pkgs/difit.nix` |
+| pi-coding-agent | B | `nix/pkgs/pi-coding-agent.nix` |
 | claude-code | C | `nix/pkgs/claude-code.nix` |
 | chrome-devtools-mcp | D | `nix/pkgs/chrome-devtools-mcp.nix` |
 | tanteki | E | `nix/pkgs/tanteki.nix` |
@@ -54,6 +55,7 @@ npm package名は nix のパッケージ名と一致しないものがある。
 | vue-language-server | `@vue/language-server` |
 | vue-typescript-plugin | `@vue/typescript-plugin` |
 | difit | `difit`（scope なし） |
+| pi-coding-agent | `@mariozechner/pi-coding-agent` |
 | claude-code (main) | `@anthropic-ai/claude-code` |
 | claude-code (native) | `@anthropic-ai/claude-code-linux-x64`, `@anthropic-ai/claude-code-darwin-arm64` |
 
@@ -77,6 +79,7 @@ npm view secretlint version > "$S/sl.txt" &
 npm view @vue/language-server version dist.tarball dist.integrity --json > "$S/vls.json" &
 npm view @vue/typescript-plugin version dist.tarball dist.integrity --json > "$S/vtp.json" &
 npm view difit version dist.tarball dist.integrity --json > "$S/difit.json" &
+npm view @mariozechner/pi-coding-agent version dist.tarball dist.integrity --json > "$S/pi.json" &
 npm view @anthropic-ai/claude-code version dist.tarball dist.integrity --json > "$S/cc-main.json" &
 npm view chrome-devtools-mcp version dist.tarball dist.integrity --json > "$S/cdm.json" &
 wait
@@ -93,13 +96,13 @@ pnpm add -E -D secretlint@latest
 
 ### 3. 種別B (buildNpmPackage) の更新
 
-`PKG` と `JSON` を切り替えて vue-language-server / vue-typescript-plugin / difit の各々に同手順を適用する。
+`PKG` と `JSON` を切り替えて vue-language-server / vue-typescript-plugin / difit / pi-coding-agent の各々に同手順を適用する。
 
 #### 3.1. 手順1のJSONから値を取り出す
 
 ```bash
-PKG=vue-language-server          # または vue-typescript-plugin / difit
-JSON="$S/vls.json"               # または $S/vtp.json / $S/difit.json
+PKG=vue-language-server          # または vue-typescript-plugin / difit / pi-coding-agent
+JSON="$S/vls.json"               # または $S/vtp.json / $S/difit.json / $S/pi.json
 NEW_VER=$(jq -r '.version' "$JSON")
 TGZ_URL=$(jq -r '.["dist.tarball"]' "$JSON")
 SHA512=$(jq -r '.["dist.integrity"]' "$JSON" | sed 's/^sha512-//')
@@ -109,7 +112,7 @@ SHA512=$(jq -r '.["dist.integrity"]' "$JSON" | sed 's/^sha512-//')
 
 `nix/pkgs/${PKG}-lock.json` を新バージョンで作り直す。`dontNpmBuild = true;` のため `--ignore-scripts` 必須。
 
-`.nix` の `src` が `runCommand` で package.json を書き換えている場合は、lock を作る前に同じ書き換えを適用する。書き換えないと lock と package.json が食い違い、`npm ci` が失敗する。vue-language-server は devDependencies を削除し、typescript を `^5.9.3` に固定している。書き換えの内容は `.nix` の `node -e` を正とし、変わっていないか毎回確認する。
+`.nix` の `src` が `runCommand` で package.json を書き換えている場合は、lock を作る前に同じ書き換えを適用する。書き換えないと lock と package.json が食い違い、`npm ci` が失敗する。vue-language-server は devDependencies を削除し、typescript を `^5.9.3` に固定している。pi-coding-agent は devDependencies と optionalDependencies を削除している。書き換えの内容は `.nix` の `node -e` を正とし、変わっていないか毎回確認する。
 
 ```bash
 WORK=$(mktemp -d)
@@ -117,7 +120,7 @@ mkdir -p "$WORK/src"
 curl -sL "$TGZ_URL" | tar xz -C "$WORK/src" --strip-components=1
 ```
 
-vue-language-server の場合だけ、ここで `.nix` と同じ書き換えを行う。
+vue-language-server と pi-coding-agent の場合は、ここで `.nix` と同じ書き換えを行う。pi-coding-agent は次の `typescript` の固定を行わず、`devDependencies` と `optionalDependencies` の削除だけを行う。
 
 ```bash
 node -e '

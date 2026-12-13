@@ -9,6 +9,7 @@
   vueLanguageServer,
   vueTypescriptPlugin,
   difit,
+  piCodingAgent,
   herdr,
   ...
 }:
@@ -38,6 +39,7 @@
       vueLanguageServer
       vueTypescriptPlugin
       difit
+      piCodingAgent
     ];
 
   imports = [
