@@ -10,7 +10,15 @@ function dropbar.config()
 		dependencies = {
 			require("plugins.telescope-fzf-native").config(),
 		},
-		config = function()
+		opts = {
+			sources = {
+				path = {
+					unique = true,
+				},
+			},
+		},
+		config = function(_, opts)
+			require("dropbar").setup(opts)
 			require("plugins.dropbar.keymaps").setup()
 		end,
 	}
