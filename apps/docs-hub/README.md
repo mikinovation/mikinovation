@@ -10,6 +10,7 @@ pnpm install
 pnpm dev           # http://localhost:5173/mikinovation
 pnpm build         # 静的書き出し（dist/client/）
 pnpm typecheck
+pnpm test          # Vitest（src/**/*.test.ts）
 ```
 
 ## 構成
