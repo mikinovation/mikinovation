@@ -44,6 +44,17 @@
     },
     {
       "customType": "regex",
+      "description": "Neovim plugins hosted outside GitHub",
+      "managerFilePatterns": [
+        "/^packages/dotfiles/nix/programs/neovim/nvim/plugins/.+/init\\.lua$/"
+      ],
+      "matchStrings": [
+        "\"(?<depName>[~\\w.-]+/[\\w.-]+)\",\n\\s*url = \"(?<packageName>https://[^\"]+)\",\n\\s*branch = \"(?<currentValue>[^\"]+)\",\n\\s*commit = \"(?<currentDigest>[0-9a-f]{40})\""
+      ],
+      "datasourceTemplate": "git-refs"
+    },
+    {
+      "customType": "regex",
       "description": "gh-actions-lock extension pinned in the lockfile verification workflow",
       "managerFilePatterns": [
         "/^\\.github/workflows/verify-lockfile\\.yml$/"
