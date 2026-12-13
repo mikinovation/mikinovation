@@ -27,9 +27,6 @@ jobs:
           df -h /
 
       - uses: cachix/install-nix-action@v31.11.5
-        with:
-          extra_nix_config: |
-            experimental-features = nix-command flakes
 
       - name: Build tarball builder
         run: |

@@ -198,6 +198,7 @@ end
 
 -- Plugin files that define keymaps in their config() function
 local plugins_with_keymaps = {
+	"argonaut",
 	"telescope",
 	"vim-fugitive",
 	"nvim-tree",
@@ -206,7 +207,6 @@ local plugins_with_keymaps = {
 	"orgmode",
 	"toggleterm",
 	"neotest",
-	"vim-argwrap",
 	"markdown-preview",
 	"open-browser",
 	"package-info",

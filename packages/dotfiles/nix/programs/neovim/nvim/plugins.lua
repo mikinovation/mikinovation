@@ -66,6 +66,7 @@ end
 --- @return table[]
 function M.specs()
 	return {
+		require("plugins.argonaut").config(),
 		require("plugins.blink-cmp").config(),
 		require("plugins.comment").config(),
 		require("plugins.copilot").config(),
@@ -106,7 +107,6 @@ function M.specs()
 		require("plugins.toggleterm").config(),
 		require("plugins.tokyonight").config(),
 		require("plugins.tsc").config(),
-		require("plugins.vim-argwrap").config(),
 		require("plugins.vim-bundler").config(),
 		require("plugins.vim-fugitive").config(),
 		require("plugins.vim-illuminate").config(),
