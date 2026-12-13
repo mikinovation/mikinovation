@@ -113,6 +113,7 @@
           vueLanguageServer = pkgs.callPackage ./pkgs/vue-language-server.nix { };
           vueTypescriptPlugin = pkgs.callPackage ./pkgs/vue-typescript-plugin.nix { };
           difit = pkgs.callPackage ./pkgs/difit.nix { };
+          piCodingAgent = pkgs.callPackage ./pkgs/pi-coding-agent.nix { };
           chromeDevtoolsMcp = pkgs.callPackage ./pkgs/chrome-devtools-mcp.nix { };
           headroom = pkgs.callPackage ./pkgs/headroom.nix { };
           tanteki = pkgs.callPackage ./pkgs/tanteki.nix { };
