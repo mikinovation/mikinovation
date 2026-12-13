@@ -47,6 +47,9 @@ function nvimTree.config()
 				enable = true,
 				ignore = false,
 			},
+			experimental = {
+				git_async_load = true,
+			},
 			actions = {
 				open_file = {
 					quit_on_open = false,
