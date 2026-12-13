@@ -1,7 +1,7 @@
 import tailwindcss from '@tailwindcss/vite'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import viteReact from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 
 import { grillingsYaml } from './scripts/grillings-plugin'
 import { issuesYaml } from './scripts/issues-plugin'
@@ -30,4 +30,8 @@ export default defineConfig({
     }),
     viteReact(),
   ],
+  test: {
+    environment: 'node',
+    include: ['src/**/*.test.ts'],
+  },
 })
