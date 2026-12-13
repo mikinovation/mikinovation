@@ -185,9 +185,6 @@ importers:
 
   .:
     devDependencies:
-      '@secretlint/secretlint-rule-preset-recommend':
-        specifier: 13.1.0
-        version: 13.1.0
       secretlint:
         specifier: 14.1.0
         version: 14.1.0(supports-color@10.2.2)
@@ -220,10 +217,6 @@ packages:
 
   '@secretlint/resolver@14.1.0':
     resolution: {integrity: sha512-R8dVmWYFnNg1U8IG1zb96LgCegBf5kC62jQcH73ZzeW9l8Wgs5XgVr2T86A5S7jv7de2wKtHsYZx4hZ6H2mmSw==}
-    engines: {node: '>=22.0.0'}
-
-  '@secretlint/secretlint-rule-preset-recommend@13.1.0':
-    resolution: {integrity: sha512-dPnplMyjJYpVCJDNTjpUA8c/AfoHbWANJJJWKroK50DGGhAB4Oumzk+XinBMyMMAwgOsjU9CB9lUHXDvObMVCg==}
     engines: {node: '>=22.0.0'}
 
   '@secretlint/source-creator@14.1.0':
@@ -366,8 +359,6 @@ snapshots:
   '@secretlint/profiler@14.1.0': {}
 
   '@secretlint/resolver@14.1.0': {}
-
-  '@secretlint/secretlint-rule-preset-recommend@13.1.0': {}
 
   '@secretlint/source-creator@14.1.0':
     dependencies:
