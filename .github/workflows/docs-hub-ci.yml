@@ -30,6 +30,12 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Run pnpm audit deprecations
+        run: pnpm audit deprecations
+
+      - name: Run pnpm audit engines
+        run: pnpm audit engines
+
       - name: Run oxlint
         run: pnpm lint
 
