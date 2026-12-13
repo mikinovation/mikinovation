@@ -4,7 +4,7 @@ function copilot.config()
 	return {
 		"zbirenbaum/copilot.lua",
 		branch = "master",
-		commit = "1d674b416df08e5c54e442503b7703a0df462acf",
+		commit = "e32af8b7a41e3fc8f57e6735d3a75973b32bbab1",
 		cmd = "Copilot",
 		event = "InsertEnter",
 		config = function()

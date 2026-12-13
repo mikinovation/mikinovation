@@ -4,7 +4,7 @@ function nvimWebDevicons.config()
 	return {
 		"nvim-tree/nvim-web-devicons",
 		branch = "master",
-		commit = "0dc0cfb0c6858041174a53c7aa4adaf65e994b3c",
+		commit = "ff24e6b2dca4468aceb55418aa6938273dadb8eb",
 		enabled = vim.g.have_nerd_font,
 	}
 end
