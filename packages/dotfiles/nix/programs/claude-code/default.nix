@@ -12,6 +12,16 @@
   ...
 }:
 
+let
+  chromeDevtoolsSkills = lib.genAttrs [
+    "a11y-debugging"
+    "chrome-devtools-cli"
+    "cookie-debugging"
+    "debug-optimize-lcp"
+    "inspect-in-devtools"
+    "memory-leak-debugging"
+  ] (name: "${chromeDevtoolsMcp}/lib/node_modules/chrome-devtools-mcp/skills/${name}");
+in
 {
   home.packages = [
     headroom
@@ -250,7 +260,8 @@
       "renovate-pr-summary" = ../../../../claude-skills/skills/renovate-pr-summary;
       "tanteki" = tanteki;
       "yomiyasu" = yomiyasu;
-    };
+    }
+    // chromeDevtoolsSkills;
 
     context = ./CLAUDE.md;
   };

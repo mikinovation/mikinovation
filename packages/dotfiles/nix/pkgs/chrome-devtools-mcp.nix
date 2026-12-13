@@ -9,13 +9,13 @@
 
 let
   tgz = fetchurl {
-    url = "https://registry.npmjs.org/chrome-devtools-mcp/-/chrome-devtools-mcp-1.11.0.tgz";
-    sha512 = "CytJ/5tnzrS+J/74be2P5aCOsS/mmGRHys/Si+IYC4ucrbnWAmES/dYdxGJjeUCECRcoFUilZAysdjlwqUjXIA==";
+    url = "https://registry.npmjs.org/chrome-devtools-mcp/-/chrome-devtools-mcp-1.16.0.tgz";
+    sha512 = "0t1cGc7vJ/msIvAqCklLOA7APphfSSkwdzQiO7wYbLXoJD1aswPfiBpR3K271i/5/6Den7seXCnkeXGVO0G1aw==";
   };
 in
 buildNpmPackage {
   pname = "chrome-devtools-mcp";
-  version = "1.11.0";
+  version = "1.16.0";
 
   # nodejs >=20.19 required by the package engines field.
   inherit nodejs;
@@ -37,10 +37,10 @@ buildNpmPackage {
     '
   '';
 
-  # The published tarball ships a prebuilt bundle (build/) with all
+  # The published tarball ships a prebuilt bundle (out/Default/gen/) with all
   # dependencies inlined, so there is nothing to fetch, install, or build.
   forceEmptyCache = true;
-  npmDepsHash = "sha256-tkzd9r92KBDJIp/yF3ISrIxdxB8CSJFHttYEgY8PLkw=";
+  npmDepsHash = "sha256-mRh3e242lMStRiTl+PdCRBIMfW5WC1G6Z32i0awHEpA=";
 
   dontNpmBuild = true;
 
@@ -54,10 +54,10 @@ buildNpmPackage {
     runHook preInstall
 
     mkdir -p $out/lib/node_modules/chrome-devtools-mcp
-    cp -r build package.json LICENSE $out/lib/node_modules/chrome-devtools-mcp/
+    cp -r out skills package.json LICENSE $out/lib/node_modules/chrome-devtools-mcp/
 
     makeWrapper ${nodejs}/bin/node $out/bin/chrome-devtools-mcp \
-      --add-flags $out/lib/node_modules/chrome-devtools-mcp/build/src/bin/chrome-devtools-mcp.js
+      --add-flags $out/lib/node_modules/chrome-devtools-mcp/out/Default/gen/src/bin/chrome-devtools-mcp.js
 
     runHook postInstall
   '';
