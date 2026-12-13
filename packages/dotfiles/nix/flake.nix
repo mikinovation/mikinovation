@@ -91,6 +91,25 @@
         in
         if candidates == [ ] then "nixos" else builtins.head candidates;
 
+      # 社内 CA などの追加証明書は端末ごとに置き場所が違い、証明書そのものを
+      # リポジトリに置くこともできないため、パスを環境変数から読む。
+      #   - DOTFILES_EXTRA_CA_CERTS: 証明書ファイルの絶対パス（`:` 区切りで複数可）
+      # 設定は任意で、未設定の端末では何も追加しない。純粋評価（nix flake check、
+      # CI）では getEnv が空文字を返すため、同じく何も追加しない。
+      extraCaCertPaths = builtins.filter (p: p != "") (
+        nixpkgs.lib.splitString ":" (builtins.getEnv "DOTFILES_EXTRA_CA_CERTS")
+      );
+      extraCaCertFiles = map (
+        p:
+        if builtins.pathExists p then
+          builtins.path {
+            path = p;
+            name = "extra-ca-cert";
+          }
+        else
+          throw "DOTFILES_EXTRA_CA_CERTS に指定されたファイルがありません: ${p}"
+      ) extraCaCertPaths;
+
       pkgsFor =
         system:
         import nixpkgs {
@@ -175,7 +194,7 @@
           pkgs = pkgsFor system;
           modules = [ ./home.nix ] ++ homeManagerModules;
           extraSpecialArgs = (mkExtraArgs system) // {
-            inherit inputs username;
+            inherit inputs username extraCaCertFiles;
           };
         };
 
@@ -184,7 +203,7 @@
         nixpkgs.lib.nixosSystem {
           system = linuxSystem;
           specialArgs = {
-            inherit inputs username;
+            inherit inputs username extraCaCertFiles;
           };
           modules = [
             nixos-wsl.nixosModules.wsl
@@ -196,7 +215,7 @@
               home-manager.useUserPackages = true;
               home-manager.users.${username} = import ./home.nix;
               home-manager.extraSpecialArgs = (mkExtraArgs linuxSystem) // {
-                inherit inputs username;
+                inherit inputs username extraCaCertFiles;
               };
               home-manager.sharedModules = homeManagerModules;
             }
@@ -208,7 +227,7 @@
         nix-darwin.lib.darwinSystem {
           system = darwinSystem;
           specialArgs = {
-            inherit inputs username;
+            inherit inputs username extraCaCertFiles;
           };
           modules = [
             ./darwin/configuration.nix
@@ -220,7 +239,7 @@
               home-manager.useUserPackages = true;
               home-manager.users.${username} = import ./home.nix;
               home-manager.extraSpecialArgs = (mkExtraArgs darwinSystem) // {
-                inherit inputs username;
+                inherit inputs username extraCaCertFiles;
               };
               home-manager.sharedModules = homeManagerModules;
             }
