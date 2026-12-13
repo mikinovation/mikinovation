@@ -94,6 +94,7 @@ end
 
 -- All plugin files (excluding this test and clipboard which has a different pattern)
 local lazy_plugin_files = {
+	"argonaut",
 	"blink-cmp",
 	"comment",
 	"copilot",
@@ -159,7 +160,6 @@ local lazy_plugin_files = {
 	"toggleterm",
 	"tokyonight",
 	"tsc",
-	"vim-argwrap",
 	"vim-bundler",
 	"vim-fugitive",
 	"vim-illuminate",
