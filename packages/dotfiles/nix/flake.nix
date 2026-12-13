@@ -132,7 +132,6 @@
           name = "lint";
           runtimeInputs = [
             pkgs.lua51Packages.luacheck
-            pkgs.git
           ];
           text = ''
             echo "=== Running luacheck ==="
@@ -141,7 +140,7 @@
             echo ""
             echo "=== Running secretlint ==="
             if [ -x "./node_modules/.bin/secretlint" ]; then
-              git ls-files -z | xargs -0 ./node_modules/.bin/secretlint
+              ./node_modules/.bin/secretlint "**/*"
             else
               echo "Warning: secretlint not found. Run 'pnpm install' first."
               exit 1
