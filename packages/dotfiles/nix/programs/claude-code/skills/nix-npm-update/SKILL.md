@@ -88,7 +88,7 @@ git ls-remote https://github.com/iwasa-kosui/tanteki.git refs/heads/main
 renovateが自動更新するため、手動更新はrenovateと競合する可能性がある。実行前に secretlint を含む open PR を確認する。`gh` が使えない環境では GitHub MCP の `list_pull_requests` などで確認する。renovate が止まっている等の正当理由がなければスキップ。`package.json` は固定バージョン記法なので `-E`（`--save-exact`）を維持する。
 
 ```bash
-pnpm add -E -D secretlint@latest @secretlint/secretlint-rule-preset-recommend@latest
+pnpm add -E -D secretlint@latest
 ```
 
 ### 3. 種別B (buildNpmPackage) の更新
