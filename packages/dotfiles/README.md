@@ -80,6 +80,30 @@ such as `nix flake check` and CI, it falls back to `nixos`, the NixOS-WSL defaul
 user. Reading the environment needs `--impure`, which `setup.sh` passes. Pass it
 yourself when you run the switch commands by hand.
 
+### Extra CA certificates
+
+Machines behind a TLS-inspecting proxy need the proxy's CA certificate to be
+trusted, otherwise Nix and npm fail to fetch anything. The certificate is not
+stored in this repository. Set `DOTFILES_EXTRA_CA_CERTS` to the absolute path
+of the certificate file before running the switch, and separate several paths
+with `:`:
+
+```bash
+export DOTFILES_EXTRA_CA_CERTS=/path/to/corporate-ca.pem
+./setup.sh
+```
+
+`setup.sh` forwards the variable to the privileged rebuilds, because `sudo`
+drops it otherwise. Pass it the same way when you run a switch command by hand:
+`sudo DOTFILES_EXTRA_CA_CERTS=... nixos-rebuild switch -L --impure ...`.
+
+The setting is optional. Machines that do not set it are configured exactly as
+before. When it is set, the certificates are added to
+`security.pki.certificateFiles`, the NixOS `nix-daemon` is pointed at
+`/etc/ssl/certs/ca-certificates.crt` so that its fetches trust them, and
+`NODE_EXTRA_CA_CERTS` is exported for node and npm. Reading the variable needs
+`--impure`, same as the user name above.
+
 ### Manual Installation
 
 If you prefer to deploy manually using Home Manager:

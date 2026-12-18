@@ -1,6 +1,6 @@
 ---
 name: renovate-pr-summary
-description: Renovate が作成した open な依存更新 PR をすべて調べ、更新されるライブラリやパッケージの新機能、パフォーマンス改善、バグ修正、脆弱性の修正、破壊的変更と、リポジトリ内のプロダクトやツールへの影響を影響度（高・中・低）付きでまとめ、新機能や API の追加、バグ修正を活かした機能追加、パフォーマンス改善、リファクタの案があれば添えて、各 PR にコメントするスキル。PR 番号を渡すとその PR だけを扱う。マージするかどうかは開発者が判断するため、マージや承認、マージの可否の判定は行わない。「Renovate の PR をまとめて」「依存更新の内容をコメントして」「renovate pr summary」「/renovate-pr-summary」などで使用。Renovate 以外の PR、依存の更新そのもの、PR のマージには使わない。
+description: Renovate が作成した open な依存更新 PR をすべて調べ、更新されるライブラリやパッケージの新機能、パフォーマンス改善、バグ修正、脆弱性の修正、破壊的変更と、リポジトリ内のプロダクトやツールへの影響を影響度（高・中・低）付きでまとめ、新機能や API の追加、バグ修正を活かした機能追加、パフォーマンス改善、リファクタの案があれば添えて、各 PR にコメントするスキル。PR 番号を渡すとその PR だけを扱う。あわせて、Renovate が監視していない手動ピンの依存（dotfiles の nix パッケージと prisma エンジン）に新しい版が出ていないかを調べ、報告に添える。マージするかどうかは開発者が判断するため、マージや承認、マージの可否の判定は行わない。「Renovate の PR をまとめて」「依存更新の内容をコメントして」「監視外の依存に新しい版が出ていないか確認して」「renovate pr summary」「/renovate-pr-summary」などで使用。Renovate 以外の PR、依存の更新そのもの、PR のマージには使わない。
 ---
 
 # renovate-pr-summary: Renovate PR の更新内容まとめスキル
@@ -10,6 +10,8 @@ Renovate が作成した依存更新の PR を読み、更新されるパッケ�
 このスキルは判断材料を集めて示すだけで、判断はしない。PR のマージ、承認（Approve）、変更要求（Request changes）、クローズは行わない。コメントにも「マージしてよい」「マージすべきでない」といった結論は書かない。影響度は、確かめる手間の目安として付けるものであり、マージの可否を表さない。
 
 更新で使えるようになる新機能や API、バグ修正を活かして、プロダクトに機能を足す案、速くする案、コードを整理する案があれば、コメントで提案する。提案はマージの可否とは別のもので、実装はしない。
+
+Renovate は `renovate.json` の管理対象しか見ない。上流のバージョンとハッシュを手で書いているパッケージは PR が立たないまま古くなるため、このスキルでは PR の調査とあわせてそれらの現行値と上流の最新版を比べ、差分を報告に添える。比べるだけで、更新そのものは行わない。
 
 ## 手順
 
@@ -30,7 +32,7 @@ gh pr list --author "app/renovate" --state open --limit 100 \
   --json number,title,url,headRefOid,labels
 ```
 
-0件なら、その旨を伝えて終了する。
+0件なら、その旨を伝えて手順4へ進む。
 
 `$ARGUMENTS` で言語が指定されていれば（例: `en`, `English`）、その言語でコメントを書く。指定がなければ日本語で書く。確定した値を `LANGUAGE` とする。
 
@@ -50,7 +52,7 @@ gh api "repos/$REPO/issues/$PR/comments" --paginate \
 - SHA が現在の `headRefOid` と同じ: 調査済みとしてスキップする
 - SHA が現在の `headRefOid` と違う: Renovate が更新後の版を上げて push し直したため、調べ直してコメントを書き換える。コメントの `id` を控えておく
 
-スキップした PR は、手順4で番号とタイトルを示す。調査する PR が0件なら、その旨を伝えて終了する。
+スキップした PR は、手順5で番号とタイトルを示す。調査する PR が0件なら、その旨を伝えて手順4へ進む。
 
 ### 3. PR ごとにサブエージェントを起動する
 
@@ -70,9 +72,63 @@ WORK=$(mktemp -d)
 - 手順2で見つけた既存のコメントの `id`。なければ「なし」
 - コメントするのは担当の PR だけとし、マージ、承認、ブランチの checkout、ファイルの変更は行わないこと
 
-### 4. 結果を一覧で報告する
+### 4. Renovate が監視していない依存を確認する
 
-すべてのサブエージェントの結果を集めて、一覧を示す。
+手順3のサブエージェントと並行して、手で版を固定している依存を確認する。対象は次のとおりで、作業ディレクトリは `packages/dotfiles` とする。
+
+| 依存 | 定義ファイル | 上流 | 更新手段 |
+|------|------|------|------|
+| herdr | `nix/pkgs/herdr.nix` | GitHub Releases `herdrdev/herdr` | 手動 |
+| apm | `nix/pkgs/apm.nix` | GitHub Releases `microsoft/apm` | 手動 |
+| headroom | `nix/pkgs/headroom.nix` | PyPI `headroom-ai` の wheel | 手動 |
+| yomiyasu | `nix/pkgs/yomiyasu.nix` | GitHub `nanaism/yomiyasu` の main | 手動 |
+| prisma エンジン | `nix/programs/database/default.nix` | binaries.prisma.sh | 手動 |
+| claude-code, chrome-devtools-mcp, difit, pi-coding-agent, vue-language-server, vue-typescript-plugin, tanteki | `nix/pkgs/*.nix` | npm レジストリ、GitHub | nix-npm-update スキル |
+
+flake の入力（nixpkgs、home-manager、スキル集のリポジトリなど）と Neovim プラグインは Renovate が見ているため、ここでは扱わない。
+
+現行値を読む。
+
+```bash
+cd "$(git rev-parse --show-toplevel)/packages/dotfiles"
+grep -H 'version = "' nix/pkgs/{herdr,apm,headroom}.nix
+grep -nE 'version = "|rev = "' nix/pkgs/yomiyasu.nix
+grep -nE 'prismaEngineCommit = |version = "' nix/programs/database/default.nix
+grep -H 'version = "' nix/pkgs/{claude-code,chrome-devtools-mcp,difit,pi-coding-agent,vue-language-server,vue-typescript-plugin}.nix
+grep -nE 'version = "|rev = "' nix/pkgs/tanteki.nix
+```
+
+上流の最新版を並列で取得する。`gh` が使えない環境では GitHub MCP サーバーのツールで代える。
+
+```bash
+S=$(mktemp -d)
+gh api repos/herdrdev/herdr/releases/latest --jq .tag_name > "$S/herdr.txt" &
+gh api repos/microsoft/apm/releases/latest --jq .tag_name > "$S/apm.txt" &
+curl -s https://pypi.org/pypi/headroom-ai/json | jq -r .info.version > "$S/headroom.txt" &
+git ls-remote https://github.com/nanaism/yomiyasu.git refs/heads/main > "$S/yomiyasu.txt" &
+npm view @prisma/engines-version version > "$S/prisma.txt" &
+npm view @anthropic-ai/claude-code version > "$S/claude-code.txt" &
+npm view chrome-devtools-mcp version > "$S/chrome-devtools-mcp.txt" &
+npm view difit version > "$S/difit.txt" &
+npm view @mariozechner/pi-coding-agent version > "$S/pi-coding-agent.txt" &
+npm view @vue/language-server version > "$S/vue-language-server.txt" &
+npm view @vue/typescript-plugin version > "$S/vue-typescript-plugin.txt" &
+git ls-remote https://github.com/iwasa-kosui/tanteki.git refs/heads/main > "$S/tanteki.txt" &
+wait
+for f in "$S"/*.txt; do echo "$(basename "$f" .txt): $(cat "$f")"; done
+```
+
+読み取りの注意:
+
+- yomiyasu と tanteki の `version` は `0-unstable-<日付>` なので、比べるのは `rev` と `git ls-remote` が返すコミットである。
+- prisma エンジンは `prismaEngineCommit` でコミットを固定している。`@prisma/engines-version` の版は `<prisma の版>-<連番>.<コミット>` の形なので、サフィックスのコミットと比べる。エンジンは prisma 本体の版に合わせるものなので、最新がそのまま正しいとは限らない。差分があることだけを示す。
+- headroom は wheel の URL にハッシュ付きのパスが入る。新しい版があれば、URL も取り直す必要があることを書き添える。
+
+差分があったものは手順5の二つ目の表に出す。更新は行わない。PR やコミットも作らない。
+
+### 5. 結果を一覧で報告する
+
+すべてのサブエージェントの結果を集めて、一覧を示す。調査した PR が0件だった場合は、この一覧を省いて手順4の結果だけを示す。
 
 | PR | タイトル | 影響度 | 影響するプロダクト・ツール | 脆弱性の修正 | 破壊的変更 | 活用の提案 | CI | コメント |
 |------|------|------|------|------|------|------|------|------|
@@ -80,6 +136,13 @@ WORK=$(mktemp -d)
 影響度が高いものから並べる。コメントの列には、投稿または書き換えたコメントの URL を入れる。
 
 一覧の下に、手順2でスキップした PR と、失敗した PR を挙げる。失敗した PR には、サブエージェントが返した理由と、どこまで進んだか（下書きを書き出せたか、コメントできたか）を書く。エラーが発生した場合はエラーメッセージを表示し、原因を説明する。
+
+続けて、手順4で差分があった依存を示す。差分がなければ、確認した件数だけを1行で書く。
+
+| 依存 | 現行 | 上流の最新 | 更新手段 |
+|------|------|------|------|
+
+取得に失敗した依存は、理由とともにこの表の下に挙げる。
 
 ## PR ごとの調査手順
 
@@ -442,6 +505,6 @@ japanese-review: <済 / 飛ばした（理由）>（textlint: <合格 / 残っ�
 - PR のマージ、承認、変更要求、クローズ
 - マージの可否の判定や推奨
 - PR ブランチの checkout と、手元でのビルドやテストの実行
-- 依存の更新そのものと、破壊的変更に合わせたコードの修正
+- 依存の更新そのものと、破壊的変更に合わせたコードの修正（手順4で見つけた差分の更新も含む）
 - 活用の提案の実装
 - Renovate の設定（`renovate.json`）の変更
