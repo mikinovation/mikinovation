@@ -2,7 +2,7 @@
   stdenv,
   fetchurl,
   autoPatchelfHook,
-  openssl,
+  zlib,
   lib,
 }:
 
@@ -10,11 +10,11 @@ let
   sources = {
     x86_64-linux = {
       target = "apm-linux-x86_64";
-      hash = "sha256-WMiLwFHQ8JranYh1G4c8gm1Wt2KsL7+KvUAy3OOOazk=";
+      hash = "sha256-9bUAQIdjCsW+awOMU89wGGHFExLAw59HiED0OcaDqac=";
     };
     aarch64-darwin = {
       target = "apm-darwin-arm64";
-      hash = "sha256-76h3AQba6HHir3LjwDOqv3qE0Vxjd+LVqVuST8bHi98=";
+      hash = "sha256-vQ5JyA3ldT8DZSbwpJpBTuk9i57bWPEWyMFUlOyA5h0=";
     };
   };
   source =
@@ -23,7 +23,7 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "apm";
-  version = "0.8.12";
+  version = "0.40.1";
 
   src = fetchurl {
     url = "https://github.com/microsoft/apm/releases/download/v${version}/${source.target}.tar.gz";
@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
   };
 
   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ openssl ];
+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ zlib ];
 
   unpackPhase = ''
     tar -xzf $src
