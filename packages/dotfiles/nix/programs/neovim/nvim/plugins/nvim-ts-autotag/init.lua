@@ -4,7 +4,7 @@ function nvimTsAutotag.config()
 	return {
 		"windwp/nvim-ts-autotag",
 		branch = "main",
-		commit = "d7220b55e16ed3c04e88086256def5d282429493",
+		commit = "dbecc3dacf47cfb6a68c444fc2243034986a61ee",
 		event = "InsertEnter",
 		config = true,
 	}
