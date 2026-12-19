@@ -4,7 +4,7 @@ function nvimTreesitterContext.config()
 	return {
 		"nvim-treesitter/nvim-treesitter-context",
 		branch = "master",
-		commit = "67f432e59ebddc2a65535b81750cb68e73d11e01",
+		commit = "020b45f4e7ae427bbd1f2379079c13b34319fd3b",
 		event = { "BufReadPost", "BufNewFile" },
 		config = function()
 			require("treesitter-context").setup()

@@ -4,7 +4,7 @@ function vscodeJsDebug.config()
 	return {
 		"microsoft/vscode-js-debug",
 		branch = "main",
-		commit = "c4ff2f3cd54d2fe6c0a45f46e01d2e58291b9243",
+		commit = "e52b3a9f4dc437a2d0bbe01dddbd885c92a84ce3",
 		build = "npm install --legacy-peer-deps && npm run compile",
 	}
 end
