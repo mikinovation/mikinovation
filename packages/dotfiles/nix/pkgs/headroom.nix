@@ -9,12 +9,12 @@
 let
   wheels = {
     x86_64-linux = {
-      url = "https://files.pythonhosted.org/packages/15/c9/650195df8133b0f2ae5156bd9780fd70e17d8cead361016983e72d629697/headroom_ai-0.36.5-cp310-abi3-manylinux_2_28_x86_64.whl";
-      hash = "sha256-VpVLds0QtTEgYXJedHBXVZikveP6f4D3fYKginH86ug=";
+      url = "https://files.pythonhosted.org/packages/d4/c6/099a91c0c8f16c3d9236abf0dd8621176d1994929c25e6fabb3396a5a22c/headroom_ai-0.46.0-cp310-abi3-manylinux_2_28_x86_64.whl";
+      hash = "sha256-EwIUYjTE+LpMUzs9cLz8IA7L8AHXGXVjVF137UQ8V0w=";
     };
     aarch64-darwin = {
-      url = "https://files.pythonhosted.org/packages/1b/99/410b64a578f36d249b76915d733873192537e986b2bc911373e6d72839e9/headroom_ai-0.36.5-cp310-abi3-macosx_11_0_arm64.whl";
-      hash = "sha256-AZDFXwInYNSfYmjzwJcEOPm91acrwCiOJ4j/fouM5zA=";
+      url = "https://files.pythonhosted.org/packages/23/15/6a0cc733a568db92ec0a70ffcd191886b70f31150ca149cded875e4fac7d/headroom_ai-0.46.0-cp310-abi3-macosx_11_0_arm64.whl";
+      hash = "sha256-b/thYFxpnCUf2/KnOCxoVohp4TVl+juIlhcXd1+m5+E=";
     };
   };
   wheel =
@@ -23,7 +23,7 @@ let
 in
 python3Packages.buildPythonApplication rec {
   pname = "headroom-ai";
-  version = "0.36.5";
+  version = "0.46.0";
   format = "wheel";
 
   src = fetchurl { inherit (wheel) url hash; };
@@ -42,6 +42,9 @@ python3Packages.buildPythonApplication rec {
     ast-grep-cli
     pyyaml
     tomlkit
+    filelock
+    truststore
+    hf-xet
 
     fastapi
     uvicorn
@@ -53,6 +56,7 @@ python3Packages.buildPythonApplication rec {
     magika
     zstandard
     websockets
+    python-socks
     onnxruntime
     transformers
     watchdog

@@ -7,6 +7,8 @@
 {
   # System-level NixOS configuration
 
+  imports = [ ../modules/extra-ca-certs.nix ];
+
   # WSL
   wsl.enable = true;
   wsl.defaultUser = username;
