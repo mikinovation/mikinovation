@@ -3,6 +3,8 @@
 {
   # System-level nix-darwin configuration (macOS counterpart of nixos/configuration.nix)
 
+  imports = [ ../modules/extra-ca-certs.nix ];
+
   nixpkgs.hostPlatform = "aarch64-darwin";
 
   # Timezone

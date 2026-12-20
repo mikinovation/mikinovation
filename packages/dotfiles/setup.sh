@@ -18,21 +18,30 @@ setup_nix_config() {
 # The flake reads the OS user name from the environment (SUDO_USER under sudo,
 # USER otherwise) instead of hardcoding it, so every rebuild passes --impure.
 
+# Extra CA certificates (for example a TLS-inspecting corporate proxy) are read
+# from DOTFILES_EXTRA_CA_CERTS, which holds absolute paths separated by ':'.
+# The variable is optional and is dropped by sudo, so it is forwarded
+# explicitly to the privileged rebuilds.
+CA_ENV=()
+if [ -n "${DOTFILES_EXTRA_CA_CERTS:-}" ]; then
+  CA_ENV=("DOTFILES_EXTRA_CA_CERTS=$DOTFILES_EXTRA_CA_CERTS")
+fi
+
 # Deploy NixOS system configuration
 deploy_nixos() {
   local hostname
   hostname="$(hostname)"
   echo "Deploying NixOS system configuration..."
-  sudo nixos-rebuild switch -L --impure --flake "$DOTFILES_DIR/nix#${hostname}"
+  sudo ${CA_ENV[@]+"${CA_ENV[@]}"} nixos-rebuild switch -L --impure --flake "$DOTFILES_DIR/nix#${hostname}"
 }
 
 # Deploy nix-darwin system configuration (macOS)
 deploy_darwin() {
   echo "Deploying nix-darwin system configuration..."
   if command -v darwin-rebuild >/dev/null 2>&1; then
-    sudo darwin-rebuild switch -L --impure --flake "$DOTFILES_DIR/nix#mac"
+    sudo ${CA_ENV[@]+"${CA_ENV[@]}"} darwin-rebuild switch -L --impure --flake "$DOTFILES_DIR/nix#mac"
   else
-    sudo nix run nix-darwin -- switch -L --impure --flake "$DOTFILES_DIR/nix#mac"
+    sudo ${CA_ENV[@]+"${CA_ENV[@]}"} nix run nix-darwin -- switch -L --impure --flake "$DOTFILES_DIR/nix#mac"
   fi
 }
 
