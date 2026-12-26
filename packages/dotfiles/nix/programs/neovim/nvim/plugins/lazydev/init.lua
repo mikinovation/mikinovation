@@ -4,7 +4,7 @@ function lazydev.config()
 	return {
 		"folke/lazydev.nvim",
 		branch = "main",
-		commit = "ff2cbcba459b637ec3fd165a2be59b7bbaeedf0d",
+		commit = "0583847fc59842925555f133113fe920dbce07c8",
 		ft = "lua",
 		opts = {
 			library = {

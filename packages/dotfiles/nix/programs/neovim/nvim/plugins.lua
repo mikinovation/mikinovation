@@ -3,7 +3,7 @@
 
 -- Plugin versions are pinned by the `commit` field of each spec, not by a
 -- lockfile. lazy.nvim itself is pinned here so the bootstrap matches the spec.
-local LAZY_COMMIT = "306a05526ada86a7b30af95c5cc81ffba93fef97"
+local LAZY_COMMIT = "bd97f99410c0297f142a22fed82620876ac78a49"
 
 local M = {}
 
