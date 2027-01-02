@@ -4,7 +4,7 @@ function nvimAutopairs.config()
 	return {
 		"windwp/nvim-autopairs",
 		branch = "master",
-		commit = "3172f40c16563db871a58f20d205c710ad782311",
+		commit = "f44225babc62e66ab77e4a9ab3af5223cbe518e4",
 		event = "InsertEnter",
 		config = true,
 	}

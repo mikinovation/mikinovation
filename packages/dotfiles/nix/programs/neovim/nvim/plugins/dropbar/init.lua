@@ -4,7 +4,7 @@ function dropbar.config()
 	return {
 		"Bekaboo/dropbar.nvim",
 		branch = "master",
-		commit = "3b82a6fe9a3b600c7f897df90a562ff44f58f4f5",
+		commit = "72807fded05b0222c8cf583802c8cf1e128e1e60",
 		event = "VeryLazy",
 		-- optional, but required for fuzzy finder support
 		dependencies = {

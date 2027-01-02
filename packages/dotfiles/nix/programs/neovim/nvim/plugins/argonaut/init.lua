@@ -5,7 +5,7 @@ function argonaut.config()
 		"~foosoft/argonaut.nvim",
 		url = "https://git.sr.ht/~foosoft/argonaut.nvim",
 		branch = "master",
-		commit = "b4d6b72e6030b590bd2f415e4097cab63804844c",
+		commit = "85482d719512a678c2f283714fa96373b9417912",
 		cmd = "ArgonautToggle",
 		-- Keep in sync with plugins/argonaut/keymaps.lua
 		keys = {

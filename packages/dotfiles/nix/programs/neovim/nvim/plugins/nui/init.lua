@@ -4,7 +4,7 @@ function nui.config()
 	return {
 		"MunifTanjim/nui.nvim",
 		branch = "main",
-		commit = "10fc361835c856ba4233ef5ea135b919bf3dce97",
+		commit = "a2ef3bb6d871dc920af900fd653b8338f3339920",
 	}
 end
 
