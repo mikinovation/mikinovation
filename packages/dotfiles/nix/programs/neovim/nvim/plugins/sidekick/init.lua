@@ -4,7 +4,7 @@ function sidekick.config()
 	return {
 		"folke/sidekick.nvim",
 		branch = "main",
-		commit = "eceeccc458b7ffc5fb90da431cfd8d7fa49e56e1",
+		commit = "1766d2d4e34613cfa32c805f4e3a0566e99de387",
 		event = "VeryLazy",
 		opts = {
 			cli = {
